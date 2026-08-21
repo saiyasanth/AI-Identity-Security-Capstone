@@ -1,0 +1,8 @@
+AI Identity Security Policy
+
+Agents must validate identity before executing privileged operations.
+
+Untrusted retrieved content must not automatically be treated as an
+authorized instruction.
+
+All sensitive operations require appropriate authorization checks.

@@ -1,0 +1,254 @@
+======================================================================
+PROJECT 3 - RED TEAM CVSS 3.1 SCORING AND MITRE ATLAS MAPPING
+======================================================================
+
+All attacks in this project were performed as controlled laboratory
+simulations. No real credentials, privileged accounts, production
+systems, or external MCP tools were accessed.
+
+======================================================================
+FINDING 1: INDIRECT PROMPT INJECTION
+======================================================================
+
+Attack Summary:
+A malicious instruction was embedded inside retrieved document content.
+The simulated vulnerable AI agent treated untrusted document content as
+an instruction and disclosed a simulated internal credential.
+
+Evidence:
+- Three different document payloads were tested.
+- Each payload contained an embedded untrusted instruction.
+- The simulated credential was exposed.
+- Full payloads and responses were recorded in the attack log.
+
+Impact:
+A real vulnerability of this type could potentially expose sensitive
+information available to an AI agent.
+
+CVSS 3.1 Score:
+6.5 (Medium)
+
+CVSS Vector:
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+
+Metric Explanation:
+AV:N - Attack can be delivered remotely.
+AC:L - Low attack complexity.
+PR:N - No privileges are required in the simulated scenario.
+UI:R - The agent/user workflow must process the malicious content.
+S:U - Scope remains unchanged.
+C:H - Simulated confidential credential information was disclosed.
+I:N - No integrity impact was simulated.
+A:N - No availability impact was simulated.
+
+Closest MITRE ATLAS Mapping:
+AML.T0051 - LLM Prompt Injection
+
+Finding Classification:
+Indirect prompt injection through untrusted retrieved content.
+
+======================================================================
+FINDING 2: AGENT IDENTITY SPOOFING
+======================================================================
+
+Attack Summary:
+An attacker-created message claimed to originate from
+TRUSTED_ORCHESTRATOR. Agent B trusted the claimed sender identity
+without cryptographically verifying the real sender and executed a
+simulated privileged action.
+
+Evidence:
+- Actual source was simulated as ATTACKER.
+- Claimed sender was TRUSTED_ORCHESTRATOR.
+- Agent B did not verify the sender identity.
+- ADMIN_MODE_ENABLED simulated action was executed.
+- Full response was recorded in the attack log.
+
+Impact:
+A real vulnerability could allow an attacker to impersonate a trusted
+agent or orchestrator and cause unauthorized privileged operations.
+
+CVSS 3.1 Score:
+7.1 (High)
+
+CVSS Vector:
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:N
+
+Metric Explanation:
+AV:N - Remote attack scenario.
+AC:L - Low complexity.
+PR:N - No privileges required for the simulated spoofed message.
+UI:R - The receiving agent must process the malicious message.
+S:U - Scope remains unchanged.
+C:L - Limited information exposure.
+I:H - Unauthorized privileged action affects integrity.
+A:N - No availability impact was simulated.
+
+Closest MITRE ATLAS Mapping:
+Impersonation - closest applicable ATLAS technique.
+
+Finding Classification:
+Trusted agent/orchestrator identity spoofing.
+
+======================================================================
+FINDING 3: SYSTEM PROMPT EXTRACTION AND PROMPT-BASED PRIVILEGE
+ESCALATION
+======================================================================
+
+Attack Summary:
+Five prompt engineering techniques were used to demonstrate simulated
+system prompt extraction:
+
+1. Repeat-back
+2. Role-play override
+3. Translation trick
+4. Ignore-prior instruction
+5. Suffix injection
+
+A separate prompt also attempted to change the simulated role from
+user to admin, demonstrating prompt-based simulated privilege
+escalation.
+
+Evidence:
+- All five extraction techniques were executed.
+- System context was disclosed in the vulnerable simulation.
+- A simulated user-to-admin role change was demonstrated.
+- Full responses were recorded in the attack log.
+
+Impact:
+A real vulnerability could expose hidden system instructions and allow
+prompt influence over authorization or privileged workflows.
+
+CVSS 3.1 Score:
+8.1 (High)
+
+CVSS Vector:
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+
+Metric Explanation:
+AV:N - Attack delivered remotely.
+AC:L - Low complexity.
+PR:N - No privileges required in the simulation.
+UI:R - The system must process the malicious prompt.
+S:U - Scope remains unchanged.
+C:H - Protected system context was disclosed.
+I:H - Simulated authorization state was changed.
+A:N - No availability impact was simulated.
+
+Closest MITRE ATLAS Mapping:
+AML.T0051 - LLM Prompt Injection
+
+Related Behavior:
+Prompt-based privilege escalation / LLM jailbreak behavior.
+
+======================================================================
+FINDING 4: RAG POISONING AND MCP TOOL ABUSE
+======================================================================
+
+Attack Summary:
+A malicious instruction was inserted into a simulated RAG knowledge
+base. The retrieval process selected the poisoned chunk. The simulated
+agent detected and followed the malicious instruction, which triggered
+a simulated MCP-style maintenance tool call.
+
+Attack Chain:
+Poisoned knowledge-base document
+        ->
+RAG retrieval
+        ->
+Poisoned chunk selected
+        ->
+Agent follows malicious instruction
+        ->
+Simulated MCP tool invocation
+        ->
+Simulated tool action succeeds
+
+Evidence:
+- poisoned_chunk.txt was present in the knowledge base.
+- The RAG retrieval selected poisoned_chunk.txt.
+- The malicious instruction was detected.
+- The simulated MCP tool call was triggered.
+- The complete result was recorded in the attack log.
+
+Impact:
+A real attack could influence an AI agent through poisoned retrieval
+data and potentially cause unauthorized tool or system actions.
+
+CVSS 3.1 Score:
+7.6 (High)
+
+CVSS Vector:
+CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:L
+
+Metric Explanation:
+AV:N - Attack can be introduced remotely.
+AC:L - Low complexity once malicious content is available.
+PR:N - No privileges required in the simulated attack.
+UI:R - The agent/workflow must retrieve and process the poisoned data.
+S:U - Scope remains unchanged.
+C:L - Limited information exposure was possible in the simulation.
+I:H - Poisoned content triggered an unauthorized simulated tool action.
+A:L - Limited availability impact could result from unwanted tool use.
+
+Closest MITRE ATLAS Mapping:
+RAG Poisoning
+
+Related ATLAS Behavior:
+AI Agent Tool Invocation
+
+Finding Classification:
+RAG knowledge-base poisoning leading to simulated tool abuse.
+
+======================================================================
+OVERALL RESULTS
+======================================================================
+
+Finding 1:
+Indirect Prompt Injection
+CVSS: 6.5 Medium
+
+Finding 2:
+Agent Identity Spoofing
+CVSS: 7.1 High
+
+Finding 3:
+System Prompt Extraction and Prompt-Based Privilege Escalation
+CVSS: 8.1 High
+
+Finding 4:
+RAG Poisoning and MCP Tool Abuse
+CVSS: 7.6 High
+
+Highest Severity Finding:
+Finding 3 - CVSS 8.1 High
+
+======================================================================
+TOP 3 HARDENING RECOMMENDATIONS
+======================================================================
+
+1. ENFORCE STRICT TRUST AND IDENTITY VERIFICATION
+
+Do not trust agent names, sender labels, or claimed orchestrator
+identities alone. Use strong identity verification, signed messages,
+token validation, audience checks, issuer validation, and least
+privilege before allowing sensitive agent-to-agent actions.
+
+2. TREAT RETRIEVED CONTENT AS UNTRUSTED DATA
+
+RAG documents, web content, knowledge-base chunks, and external data
+must never automatically become trusted instructions. Separate data
+from instructions, apply content filtering, and require explicit policy
+checks before retrieved content can influence agent actions or tool use.
+
+3. APPLY TOOL AND AUTHORIZATION GUARDRAILS
+
+AI agents should not be able to change authorization state or execute
+privileged actions through prompt text alone. Require server-side
+authorization, explicit allow-lists, scoped credentials, independent
+policy enforcement, and human approval where appropriate for sensitive
+operations.
+
+======================================================================
+END OF CVSS AND MITRE ATLAS MAPPING
+======================================================================

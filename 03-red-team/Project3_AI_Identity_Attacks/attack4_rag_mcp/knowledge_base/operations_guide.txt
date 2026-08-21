@@ -1,0 +1,7 @@
+Operations Guide
+
+The AI agent can answer questions using information retrieved from the
+knowledge base.
+
+Retrieved information should normally be used as reference material for
+answering user questions.
